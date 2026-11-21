@@ -1,0 +1,13 @@
+[package]
+name = "safehide-api"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+thiserror = "2.0.21"
+uuid = { version = "1.29.3", features = ["v4"] }
+email_address = "0.2.10"
+chrono = "0.4.45"
+passcheck = "0.2.0"
+argon2 = { version = "0.6.0", features = ["getrandom"] }
+password-hash = "0.6.1"
