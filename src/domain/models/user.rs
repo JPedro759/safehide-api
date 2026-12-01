@@ -2,8 +2,9 @@ use crate::domain::types::email::Email;
 use crate::domain::types::name::Name;
 use crate::domain::types::user_status::UserStatus;
 use chrono::{DateTime, Utc};
-use thiserror::Error;
 use uuid::Uuid;
+
+use crate::domain::types::wrapped_key::WrappedKey;
 
 #[derive(Debug, Clone)]
 pub struct User {
@@ -15,6 +16,7 @@ pub struct User {
     failed_login_attempts: u32,
     locked_until: Option<DateTime<Utc>>,
     last_login_at: Option<DateTime<Utc>>,
+    wrapped_user_key: WrappedKey,
     created_at: DateTime<Utc>,
     updated_at: DateTime<Utc>,
 }
@@ -29,33 +31,19 @@ pub struct UserParts {
     pub failed_login_attempts: u32,
     pub locked_until: Option<DateTime<Utc>>,
     pub last_login_at: Option<DateTime<Utc>>,
+    pub wrapped_user_key: WrappedKey,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
 
-#[derive(Debug, Clone, Error)]
-enum UserError {
-    #[error("User not found")]
-    NotFound,
-
-    #[error("Invalid email or password")]
-    InvalidCredentials,
-
-    #[error("This account has been locked")]
-    UserLocked,
-
-    #[error("This account has been disabled")]
-    UserDisabled,
-
-    #[error("You are not authorized to perform this action")]
-    Unauthorized,
-
-    #[error("Database error: {0}")]
-    DatabaseError(String),
-}
-
 impl User {
-    pub fn register(name: Name, email: Email, password_hash: String, now: DateTime<Utc>) -> Self {
+    pub fn register(
+        name: Name,
+        email: Email,
+        password_hash: String,
+        wrapped_user_key: WrappedKey,
+        now: DateTime<Utc>
+    ) -> Self {
         Self {
             id: Uuid::new_v4(),
             name,
@@ -65,6 +53,7 @@ impl User {
             failed_login_attempts: 0,
             locked_until: None,
             last_login_at: None,
+            wrapped_user_key,
             created_at: now,
             updated_at: now,
         }
@@ -86,6 +75,7 @@ impl User {
             failed_login_attempts: parts.failed_login_attempts,
             locked_until: parts.locked_until,
             last_login_at: parts.last_login_at,
+            wrapped_user_key: parts.wrapped_user_key,
             created_at: parts.created_at,
             updated_at: parts.updated_at,
         }
@@ -109,6 +99,7 @@ impl User {
     pub fn failed_login_attempts(&self) -> u32 { self.failed_login_attempts }
     pub fn locked_until(&self) -> Option<DateTime<Utc>> { self.locked_until }
     pub fn last_login_at(&self) -> Option<DateTime<Utc>> { self.last_login_at }
+    pub fn wrapped_user_key(&self) -> &WrappedKey { &self.wrapped_user_key }
     pub fn created_at(&self) -> DateTime<Utc> { self.created_at }
     pub fn updated_at(&self) -> DateTime<Utc> { self.updated_at }
 }

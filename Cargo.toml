@@ -11,3 +11,6 @@ chrono = "0.4.45"
 passcheck = "0.2.0"
 argon2 = { version = "0.6.0", features = ["getrandom"] }
 password-hash = "0.6.1"
+async-trait = "0.1.92"
+diesel = { version = "2.4.0", features = ["postgres"] }
+dotenvy = "0.15.7"

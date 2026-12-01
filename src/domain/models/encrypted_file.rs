@@ -1,7 +1,9 @@
 use chrono::{DateTime, Utc};
 use thiserror::Error;
 use uuid::Uuid;
+
 use crate::domain::models::user::User;
+use crate::domain::types::wrapped_key::WrappedKey;
 
 // ---------------------------------------------------------------------
 // Enums
@@ -32,22 +34,6 @@ pub enum EncryptionAlgorithm {
 // ---------------------------------------------------------------------
 pub const NONCE_LEN: usize = 24;
 pub const WRAPPED_DEK_LEN: usize = 48;
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct WrappedKey {
-    ciphertext: [u8; WRAPPED_DEK_LEN],
-    nonce: [u8; NONCE_LEN],
-    master_key_version: u32,
-}
-
-impl WrappedKey {
-    pub fn new(ciphertext: [u8; WRAPPED_DEK_LEN], nonce: [u8; NONCE_LEN], master_key_version: u32) -> Self {
-        Self { ciphertext, nonce, master_key_version }
-    }
-    pub fn ciphertext(&self) -> &[u8; WRAPPED_DEK_LEN] { &self.ciphertext }
-    pub fn nonce(&self) -> &[u8; NONCE_LEN] { &self.nonce }
-    pub fn master_key_version(&self) -> u32 { self.master_key_version }
-}
 
 /// Nome original do arquivo cifrado. Isso evita vazar "exame.pdf" num dump do banco.
 #[derive(Debug, Clone, PartialEq, Eq)]
