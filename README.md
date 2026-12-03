@@ -30,3 +30,12 @@ flowchart TD
 - **Em chunks** (construção STREAM), para processar vídeos grandes sem carregá-los na memória e permitir *Range requests* (seek no player).
 - O nome original do arquivo também é cifrado.
 - Miniaturas (fotos e vídeos) são cifradas da mesma forma.
+
+## Arquitetura - Onion Architecture
+
+| Camada | Responsabilidade |
+|---|---|
+| `domain` | Entidades, value objects e regras de negócio. Define as **traits** dos repositórios. Não depende de nenhuma outra camada. |
+| `application` | Casos de uso e as portas para serviços externos (hash de senha, cifra, storage, tokens). |
+| `infrastructure` | Implementações concretas das portas: repositórios com PostgreSQL, criptografia, storage de objetos. |
+| `presentation` | API HTTP: rotas, DTOs, autenticação e conversão de erros em respostas. |
